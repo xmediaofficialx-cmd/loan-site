@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جمعية مبادرة للقروض</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Tahoma, Arial;
+  background:#f4f6f9;
+  color:#222;
+}
+.topbar{
+  background:#0d6efd;
+  color:#fff;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 20px;
+}
+.logo{
+  font-size:22px;
+  font-weight:bold;
+}
+.logo span{
+  display:block;
+  font-size:13px;
+  color:#e0e0e0;
+}
+.time{
+  font-size:16px;
+}
+header{
+  background:linear-gradient(135deg,#0d6efd,#084298);
+  color:#fff;
+  text-align:center;
+  padding:40px 20px;
+}
+header h1{
+  margin:0;
+  font-size:32px;
+}
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:20px;
+}
+.box{
+  background:#fff;
+  padding:25px;
+  margin-bottom:20px;
+  border-radius:12px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+.box h2{
+  margin-top:0;
+  color:#0d6efd;
+}
+select{
+  width:100%;
+  padding:12px;
+  font-size:16px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+.details{
+  margin-top:15px;
+  background:#e9f2ff;
+  padding:15px;
+  border-radius:8px;
+  display:none;
+}
+.btn-whatsapp{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:#25D366;
+  color:#fff;
+  padding:14px 25px;
+  border-radius:40px;
+  text-decoration:none;
+  font-size:18px;
+}
+.btn-whatsapp img{
+  width:28px;
+}
+.upload-box{
+  border:2px dashed #0d6efd;
+  padding:25px;
+  border-radius:10px;
+  text-align:center;
+}
+.upload-box input{
+  margin-top:15px;
+}
+.status{
+  margin-top:15px;
+  color:#d35400;
+  font-weight:bold;
+  display:none;
+}
+.note{
+  background:#fdf4e7;
+  padding:15px;
+  border-radius:8px;
+  border-right:4px solid #f39c12;
+}
+
+/* ===== معرض الصور ===== */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:15px;
+  margin-top:20px;
+}
+.gallery img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  border-radius:10px;
+  box-shadow:0 3px 8px rgba(0,0,0,0.15);
+  transition:0.3s;
+}
+.gallery img:hover{
+  transform:scale(1.05);
+}
+
+footer{
+  background:#222;
+  color:#fff;
+  text-align:center;
+  padding:20px;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <div class="logo">
+    أحمد عوض
+    <span>مدير ائتمان – مبادرة القروض</span>
+  </div>
+  <div class="time" id="clock"></div>
+</div>
+
+<header>
+  <h1>جمعية مبادرة للقروض</h1>
+  <p>اختر مبلغ القرض لمعرفة التفاصيل كاملة</p>
+</header>
+
+<div class="container">
+
+<!-- اختيار مبلغ القرض -->
+<div class="box">
+<h2>💰 اختيار مبلغ القرض</h2>
+<select onchange="showDetails(this.value)">
+  <option value="">-- اختر المبلغ --</option>
+  <option value="30000">30,000 جنيه</option>
+  <option value="40000">40,000 جنيه</option>
+  <option value="50000">50,000 جنيه</option>
+  <option value="60000">60,000 جنيه</option>
+  <option value="70000">70,000 جنيه</option>
+  <option value="80000">80,000 جنيه</option>
+  <option value="90000">90,000 جنيه</option>
+  <option value="100000">100,000 جنيه</option>
+  <option value="120000">120,000 جنيه</option>
+  <option value="130000">130,000 جنيه</option>
+  <option value="150000">150,000 جنيه</option>
+  <option value="180000">180,000 جنيه</option>
+  <option value="200000">200,000 جنيه</option>
+</select>
+<div class="details" id="details"></div>
+</div>
+
+<!-- طريقة التقديم -->
+<div class="box">
+<h2>📝 طريقة التقديم</h2>
+<ul>
+<li>التقديم أونلاين عبر الواتساب</li>
+<li>أو من خلال المقر في الإسكندرية</li>
+<li>التسليم من المقر أو عن طريق مندوب</li>
+</ul>
+
+<a class="btn-whatsapp" href="https://wa.me/201280734304" target="_blank">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+التواصل واتساب مباشرة
+</a>
+</div>
+
+<!-- الضمانات -->
+<div class="box">
+<h2>🛡️ الضمانات وآراء العملاء</h2>
+<p>نماذج حقيقية من تعاملات العملاء وآراءهم لزيادة الثقة والمصداقية</p>
+
+<div class="gallery">
+<img src="images/1.jpeg">
+<img src="images/2.jpeg">
+<img src="images/3.jpeg">
+<img src="images/4.jpeg">
+<img src="images/5.jpeg">
+<img src="images/6.jpeg">
+<img src="images/7.jpeg">
+<img src="images/8.jpeg">
+</div>
+</div>
+
+<!-- المستندات -->
+<div class="box">
+<h2>📄 المستندات المطلوبة</h2>
+<ul>
+<li>صورة بطاقة الرقم القومي</li>
+<li>إيصال مرافق (نور / مياه / غاز)</li>
+<li>عقد شقة (إن وُجد)</li>
+<li>رسوم الاستعلام</li>
+</ul>
+</div>
+
+<!-- رفع المستندات -->
+<div class="box">
+<h2>📎 إرفاق المستندات</h2>
+<div class="upload-box">
+<p>ارفق صور المستندات المطلوبة</p>
+<input type="file" multiple onchange="document.getElementById('status').style.display='block'">
+<div class="status" id="status">
+قيد المراجعة – يرجى التواصل واتساب
+</div>
+</div>
+</div>
+
+<!-- السداد -->
+<div class="box">
+<h2>💳 السداد</h2>
+<p>
+كود فوري لدفع القسط: <strong>7125</strong><br>
+يمكن التوجه لأي سنترال يدعم فوري
+</p>
+</div>
+
+<!-- العنوان -->
+<div class="box">
+<h2>📍 عنوان المقر</h2>
+<p>
+محافظة الإسكندرية – محرم بك<br>
+شارع الإسكندراني – عمارة 55 – الدور الثاني<br>
+أمام سوبر ماركت المنوفي
+</p>
+</div>
+
+<div class="box">
+<div class="note">
+الحمد لله رب العالمين، نعمل بما يرضي الله  
+ونحرص على كسب ثقة العميل وزيادة التعامل.
+</div>
+</div>
+
+</div>
+
+<footer>
+© 2025 جمعية مبادرة للقروض – جميع الحقوق محفوظة
+</footer>
+
+<script>
+function updateClock(){
+  document.getElementById("clock").innerHTML =
+    new Date().toLocaleTimeString('ar-EG');
+}
+setInterval(updateClock,1000);
+updateClock();
+
+const loans={
+30000:"895 جنيه شهريًا – 36 شهر – فائدة 7%",
+40000:"1200 جنيه شهريًا – 36 شهر – فائدة 7%",
+50000:"895 جنيه شهريًا – 60 شهر – فائدة 7%",
+60000:"1150 جنيه شهريًا – 60 شهر – فائدة 7%",
+70000:"1250 جنيه شهريًا – 60 شهر – فائدة 7%",
+80000:"1500 جنيه شهريًا – 60 شهر – فائدة 7%",
+90000:"1680 جنيه شهريًا – 60 شهر – فائدة 7%",
+100000:"1790 جنيه شهريًا – 60 شهر – فائدة 7%",
+120000:"2150 جنيه شهريًا – 60 شهر – فائدة 7%",
+130000:"2350 جنيه شهريًا – 60 شهر – فائدة 7%",
+150000:"2675 جنيه شهريًا – 60 شهر – فائدة 7%",
+180000:"3210 جنيه شهريًا – 60 شهر – فائدة 7%",
+200000:"3580 جنيه شهريًا – 60 شهر – فائدة 7%"
+};
+
+function showDetails(v){
+  if(!v){details.style.display="none";return;}
+  details.style.display="block";
+  details.innerHTML="<strong>تفاصيل القرض:</strong><br>"+loans[v];
+}
+</script>
+
+</body>
+</html>
